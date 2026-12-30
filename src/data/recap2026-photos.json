@@ -100,16 +100,6 @@
   "src_id": 67
  },
  {
-  "n": 11,
-  "file": "0011.jpg",
-  "caption": "Sohum turns two, with a guard of honor at FAO Schwarz",
-  "date": "February 17",
-  "month": 2,
-  "w": 1350,
-  "h": 1800,
-  "src_id": 69
- },
- {
   "n": 12,
   "file": "0012.jpg",
   "caption": "Two candles, one very focused boy",
@@ -128,16 +118,6 @@
   "w": 1350,
   "h": 1800,
   "src_id": 85
- },
- {
-  "n": 14,
-  "file": "0014.jpg",
-  "caption": "Sledding in Central Park with friends",
-  "date": "February 23",
-  "month": 2,
-  "w": 1012,
-  "h": 1800,
-  "src_id": 87
  },
  {
   "n": 108,
@@ -180,26 +160,6 @@
   "src_id": 102
  },
  {
-  "n": 18,
-  "file": "0018.jpg",
-  "caption": "A full table at home",
-  "date": "March 15",
-  "month": 3,
-  "w": 1800,
-  "h": 1350,
-  "src_id": 107
- },
- {
-  "n": 19,
-  "file": "0019.jpg",
-  "caption": "Friends over",
-  "date": "March 20",
-  "month": 3,
-  "w": 1800,
-  "h": 1350,
-  "src_id": 111
- },
- {
   "n": 20,
   "file": "0020.jpg",
   "caption": "The ball pit at American Dream",
@@ -228,16 +188,6 @@
   "w": 1800,
   "h": 1012,
   "src_id": 128
- },
- {
-  "n": 23,
-  "file": "0023.jpg",
-  "caption": "Watermelon in the park",
-  "date": "April 18",
-  "month": 4,
-  "w": 1800,
-  "h": 1012,
-  "src_id": 134
  },
  {
   "n": 24,
@@ -460,16 +410,6 @@
   "src_id": 231
  },
  {
-  "n": 46,
-  "file": "0046.jpg",
-  "caption": "Cake and sparklers",
-  "date": "June 22",
-  "month": 6,
-  "w": 1350,
-  "h": 1800,
-  "src_id": 234
- },
- {
   "n": 47,
   "file": "0047.jpg",
   "caption": "Dinner for Yash's mom's birthday",
@@ -508,16 +448,6 @@
   "w": 1800,
   "h": 1012,
   "src_id": 263
- },
- {
-  "n": 51,
-  "file": "0051.jpg",
-  "caption": "Cousin pile at the villa in Wekerom",
-  "date": "July 7",
-  "month": 7,
-  "w": 1350,
-  "h": 1800,
-  "src_id": 265
  },
  {
   "n": 52,
@@ -600,16 +530,6 @@
   "src_id": 300
  },
  {
-  "n": 60,
-  "file": "0060.jpg",
-  "caption": "Sama meets the family",
-  "date": "August 21",
-  "month": 8,
-  "w": 1800,
-  "h": 1012,
-  "src_id": 303
- },
- {
   "n": 61,
   "file": "0061.jpg",
   "caption": "Out for a drive",
@@ -638,26 +558,6 @@
   "w": 1800,
   "h": 1350,
   "src_id": 325
- },
- {
-  "n": 64,
-  "file": "0064.jpg",
-  "caption": "With the grandparents",
-  "date": "September 8",
-  "month": 9,
-  "w": 1800,
-  "h": 1350,
-  "src_id": 333
- },
- {
-  "n": 65,
-  "file": "0065.jpg",
-  "caption": "Tall enough to touch the ceiling",
-  "date": "September 10",
-  "month": 9,
-  "w": 1800,
-  "h": 1350,
-  "src_id": 339
  },
  {
   "n": 66,
@@ -710,16 +610,6 @@
   "src_id": 369
  },
  {
-  "n": 71,
-  "file": "0071.jpg",
-  "caption": "A send-off in Mumbai",
-  "date": "October 3",
-  "month": 10,
-  "w": 1800,
-  "h": 1012,
-  "src_id": 374
- },
- {
   "n": 72,
   "file": "0072.jpg",
   "caption": "Welcome home",
@@ -738,16 +628,6 @@
   "w": 1800,
   "h": 1350,
   "src_id": 381
- },
- {
-  "n": 74,
-  "file": "0074.jpg",
-  "caption": "Sama meets the New York crew",
-  "date": "October 13",
-  "month": 10,
-  "w": 1800,
-  "h": 1012,
-  "src_id": 387
  },
  {
   "n": 75,
@@ -790,16 +670,6 @@
   "src_id": 409
  },
  {
-  "n": 79,
-  "file": "0079.jpg",
-  "caption": "Apple picking at Outhouse Orchards",
-  "date": "October 25",
-  "month": 10,
-  "w": 1800,
-  "h": 1012,
-  "src_id": 417
- },
- {
   "n": 80,
   "file": "0080.jpg",
   "caption": "Mickey and Minnie",
@@ -818,16 +688,6 @@
   "w": 1800,
   "h": 1350,
   "src_id": 436
- },
- {
-  "n": 82,
-  "file": "0082.jpg",
-  "caption": "Halloween on the block",
-  "date": "October 31",
-  "month": 10,
-  "w": 1012,
-  "h": 1800,
-  "src_id": 446
  },
  {
   "n": 83,
@@ -890,16 +750,6 @@
   "src_id": 482
  },
  {
-  "n": 89,
-  "file": "0089.jpg",
-  "caption": "Thanksgiving table in the Berkshires",
-  "date": "November 26",
-  "month": 11,
-  "w": 1800,
-  "h": 1012,
-  "src_id": 486
- },
- {
   "n": 90,
   "file": "0090.jpg",
   "caption": "In the woods",
@@ -938,16 +788,6 @@
   "w": 1350,
   "h": 1800,
   "src_id": 507
- },
- {
-  "n": 94,
-  "file": "0094.jpg",
-  "caption": "The surprise party",
-  "date": "December 5",
-  "month": 12,
-  "w": 1800,
-  "h": 1012,
-  "src_id": 510
  },
  {
   "n": 95,
@@ -990,16 +830,6 @@
   "src_id": 523
  },
  {
-  "n": 99,
-  "file": "0099.jpg",
-  "caption": "The lights at Dyker Heights",
-  "date": "December 18",
-  "month": 12,
-  "w": 1800,
-  "h": 1012,
-  "src_id": 526
- },
- {
   "n": 100,
   "file": "0100.jpg",
   "caption": "At the Botanical Garden",
@@ -1015,7 +845,7 @@
   "caption": "The holiday nostalgia train",
   "date": "December 20",
   "month": 12,
-  "w": 1350,
+  "w": 1026,
   "h": 1800,
   "src_id": 534
  },
@@ -1068,15 +898,5 @@
   "w": 1350,
   "h": 1800,
   "src_id": 577
- },
- {
-  "n": 107,
-  "file": "0107.jpg",
-  "caption": "The day after Christmas with friends, Port Jervis",
-  "date": "December 26",
-  "month": 12,
-  "w": 1800,
-  "h": 1012,
-  "src_id": 580
  }
 ]
