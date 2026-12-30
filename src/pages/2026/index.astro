@@ -4,15 +4,99 @@ import photos from '../../data/recap2026-photos.json';
 const pick = (id: number) => photos.find((p) => p.src_id === id)!;
 const hero = pick(325);
 const moments = [
-  { title: 'Sohum turns two', text: 'It feels unreal how fast time has moved since we became parents. Sohum is already two, and hearing him try to speak in full sentences has been incredible, a little scary, and amazing. He loves celebrating birthdays, mostly because they are his chance to eat chocolate cake, which he calls "tatu".', ids: [67, 74] },
-  { title: 'First day of school', text: "March 2 was Sohum's first day of school ever, and an emotional day for us. Leaving him and watching him walk away into the classroom felt like he was starting a new life of his own: his first venture outside our home and away from the two of us.", ids: [9001] },
-  { title: 'Just the two of us', text: "One of the things we have learned as parents is how important it is to prioritize each other, as well as the family. One way we do that is by trying to take a trip every year, just the two of us. This year we went to Guatemala and Mexico and had a really great time. We are grateful to Yash's parents for making it possible.", ids: [145, 149] },
-  { title: 'Champions', text: "Yash has watched pretty much every Arsenal game for 22 years, even when it got in the way of a lot of other important things in life. This was the first year in all that time that they won the Premier League, so it was a really big moment for him. They also reached the Champions League final, Europe's top prize, so we went to Budapest for Yash to watch it live. That afternoon Shivantika took Sohum out for an adventure around the city, and she says it was her best day of the year, even more than the day Sama was born. Arsenal didn't win the final, but Yash has no regrets.", ids: [199, 183] },
-  { title: 'Race day', text: 'We are both runners, and most mornings we try to take Sohum along for a run in the park next door, where he gets to see horses, squirrels, dogs and birds. One day he even found a four-leaf clover. So we got him started early on his own running career: he ran his first two races this year, and even won the second, which was quite a funny sight.', ids: [135, 245] },
-  { title: 'Sixty, twice', text: "Both of our moms turned sixty this year, and we celebrated with both sides of the family: Yash's in Amsterdam, and Shivantika's in Zürich, a place that means a lot to her family because they have been going since they were kids. And let us tell you, logistics for ten people are very different from logistics for four. Or even two.", ids: [208, 267] },
-  { title: '"Moving" to Mumbai', text: "We \"moved\" to Mumbai for Sama's delivery and lived with Shivantika's family for three months, including the first two months after she was born. It was a big transition for Sohum, but he had such a great time building deeper bonds with his family, especially his two cousin brothers, and he never had to feel lonely while his parents were busy with a new baby. Shivantika's family took such good care of all of us. Yash also used the much cheaper private lessons to learn golf, which he really enjoyed and now has no time to play.", ids: [269, 281] },
-  { title: 'Sama is here!', text: 'Sama joined our family on August 13 at Breach Candy Hospital in Mumbai. Her name means equanimity and balance. And Sohum became a big brother. The two of them got each other matching pajamas, and Sohum has leaned into his new role in a beautiful way: he has fun with Sama and shows her love, and when he gets bored he goes off and does his own thing. He still asks for what he needs, and knows that he is a child too.', ids: [290, 342, 362] },
-  { title: 'Home for the holidays', text: 'In October we moved back into our home on the Upper West Side in New York. The holidays, and all the different traditions we bring together, are a big part of our family: fall, Halloween, Diwali, Christmas, and the cozy moments in between, all in matching pajamas. Celebrating them as a family of four felt special, and also very hectic.', ids: [381, 426, 464, 577] },
+  {
+    "title": "Sohum is two",
+    "text": [
+      "It feels unreal how quickly time is flying by. It's gone so much faster since we became parents. Sohum is already two and trying to speak in full sentences, which has been incredible, kind of scary, and amazing all at once. He really loves celebrating birthdays, mostly because it's his chance to eat chocolate cake, which he calls \"tattu.\""
+    ],
+    "ids": [
+      67,
+      74
+    ]
+  },
+  {
+    "title": "His first day of school",
+    "text": [
+      "March 2nd was Sohum's first day of school ever. It was an emotional day for us. Leaving him and seeing him walk away into the classroom felt like he was starting a new life of his own. It's his first venture into a life outside of our home and outside of his parents."
+    ],
+    "ids": [
+      9001
+    ]
+  },
+  {
+    "title": "A trip for just the two of us",
+    "text": [
+      "One of the things we've learned as parents is that it's really important to prioritize each other, not just the family. One of the ways we do that is by trying to take a trip every year, just the two of us. This year we went to Guatemala and Mexico and had a really great time. We're grateful to Yash's parents for making it possible."
+    ],
+    "ids": [
+      145,
+      149
+    ]
+  },
+  {
+    "title": "Arsenal finally won the league",
+    "text": [
+      "Yash has watched pretty much every Arsenal game for 22 years, even when it got in the way of a lot of other important things in life. This is the first year in that time that they won the Premier League, so it was a really big moment for him. They also reached the Champions League final, which is Europe's top prize, so we went to Budapest so Yash could watch it live. That afternoon, Shivantika took Sohum out for an adventure around Budapest and says it was her best day of the year (Sama's birth notwithstanding). Arsenal didn't win the final, but Yash has no regrets."
+    ],
+    "ids": [
+      199,
+      183
+    ]
+  },
+  {
+    "title": "Sohum's first races",
+    "text": [
+      "We're both runners and try to take Sohum for a run in the park next door every morning or every other morning. He gets to see horses, squirrels, dogs, and birds, and one day he even found a four-leaf clover. So we got him started early on his own running career. He ran his first two races this year and even won the second one, which was quite a funny sight."
+    ],
+    "ids": [
+      135,
+      245
+    ]
+  },
+  {
+    "title": "Both our moms turned 60",
+    "text": [
+      "Both of our moms turned 60 this year, so we celebrated with both sides of the family. Yash's family in Amsterdam, and Shivantika's family in Zürich, a place that's meaningful to them because they've been going since they were kids. And boy, let us tell you, logistics with 10 people is very different from logistics with four. Or even two."
+    ],
+    "ids": [
+      208,
+      267
+    ]
+  },
+  {
+    "title": "Three months in Mumbai",
+    "text": [
+      "We \"moved\" to Mumbai for Sama's delivery and lived with Shivantika's family for three months, including the first two months postpartum. It was a big transition for Sohum, but he had such a great time building deeper bonds with his family, especially his two cousin brothers. Shivantika's family took such good care of not only Shivantika, but also Yash and Sohum, and Sohum never had to feel lonely while his parents were busy with a new baby. Yash also took advantage of significantly cheaper private lessons to learn golf, which he really enjoyed but now doesn't have much time for."
+    ],
+    "ids": [
+      269,
+      281
+    ]
+  },
+  {
+    "title": "Sama is here!",
+    "text": [
+      "Sama came into our family on August 13th at Breach Candy Hospital in Mumbai. Her name means equanimity and balance. Sohum became a big brother, and the two of them got each other matching pajamas. He's leaned into the role in a beautiful way. He has fun with Sama and shows her love, and when he gets bored he goes and does his own thing. He also asks for what he needs and still knows that he's a child too."
+    ],
+    "ids": [
+      290,
+      342,
+      362
+    ]
+  },
+  {
+    "title": "Wrapping up the year",
+    "text": [
+      "In October we moved back into our home on the Upper West Side. Holidays and all our different traditions are a big part of our family, so we went all in: fall vibes, Halloween, Diwali, Christmas, and the cozy moments in between, all in matching pajamas. Doing it as a family of four felt special, and also very hectic.",
+      "That was our 2026. It was a big year for us, and we're grateful to everyone who was part of it. We'd love to hear about yours. Happy New Year!"
+    ],
+    "ids": [
+      381,
+      426,
+      464,
+      577
+    ]
+  }
 ].map((m) => ({ ...m, photos: m.ids.map(pick) }));
 ---
 
@@ -21,10 +105,9 @@ const moments = [
     <img src={`/2026/photos/${hero.file}`} alt={hero.caption} width={hero.w} height={hero.h} class="w-full h-auto block" />
   </a>
   <section class="text-center max-w-[600px] mx-auto mt-10 mb-20">
-    <h1 class="font-display text-3xl sm:text-5xl leading-tight mb-5">The year we became four</h1>
+    <h1 class="font-display text-3xl sm:text-5xl leading-tight mb-5">Our 2026</h1>
     <p class="font-serif text-lg text-monsoon-ink/90 leading-[1.75]">
-      Happy New Year from Yash, Shivantika, Sohum and Sama. Here is a little of our 2026.
-      We would love to hear about yours.
+      Happy New Year from the four of us! Here's what our year looked like.
     </p>
   </section>
 
@@ -33,7 +116,7 @@ const moments = [
       <section>
         <div class="text-center max-w-[620px] mx-auto mb-8">
           <h2 class="font-display text-2xl sm:text-3xl mb-2">{m.title}</h2>
-          <p class="font-serif text-lg text-monsoon-ink/85 leading-[1.7] text-left mt-4">{m.text}</p>
+          {m.text.map((t) => <p class="font-serif text-lg text-monsoon-ink/85 leading-[1.7] text-left mt-4">{t}</p>)}
         </div>
         <div class:list={['grid gap-3 sm:gap-4 items-start', m.photos.length === 1 ? (m.photos[0].h > m.photos[0].w * 1.4 ? 'grid-cols-1 max-w-[440px] mx-auto' : 'grid-cols-1 max-w-[760px] mx-auto') : m.photos.length === 3 ? 'grid-cols-3' : 'grid-cols-2']}>
           {m.photos.map((p) => (
@@ -47,7 +130,6 @@ const moments = [
   </div>
 
   <div class="mt-20 flex flex-wrap items-center justify-center gap-3">
-    <a href="/2026/letters/" class="recap-btn">Read our letters</a>
     <a href="/2026/pictures/" class="recap-btn">See all the pictures</a>
   </div>
 </Layout>

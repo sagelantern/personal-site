@@ -1,14 +1,13 @@
 ---
 interface Props {
   title: string;
-  current: 'home' | 'letters' | 'pictures';
+  current: 'home' | 'pictures';
   wide?: boolean;
 }
 const { title, current, wide = false } = Astro.props;
 import '../styles/global.css';
 const nav = [
   { key: 'home', label: 'Home', href: '/2026/' },
-  { key: 'letters', label: 'Letters', href: '/2026/letters/' },
   { key: 'pictures', label: 'Pictures', href: '/2026/pictures/' },
 ];
 ---
