@@ -1,7 +1,7 @@
 ---
-import Layout from '../../layouts/Recap2026Layout.astro';
-import photos from '../../data/recap2026-photos.json';
-import months from '../../data/recap2026-months.json';
+import Layout from '../../../layouts/Recap2026Layout.astro';
+import photos from '../../../data/recap2026-photos.json';
+import months from '../../../data/recap2026-months.json';
 ---
 
 <Layout title="Pictures · 2026 with the Kotharis" current="pictures" wide>
@@ -22,8 +22,8 @@ import months from '../../data/recap2026-months.json';
         <div class="columns-2 md:columns-3 gap-3 sm:gap-5">
           {set.map((p) => (
             <figure class="m-0 mb-5 break-inside-avoid">
-              <a href={`/2026/photos/${p.file}`} class="recap-photo block overflow-hidden rounded-sm bg-linen" data-caption={`${p.caption} ✦ ${p.date}`}>
-                <img src={`/2026/thumbs/${p.file}`} alt={p.caption} loading="lazy" width={p.w} height={p.h} class="w-full h-auto block transition-transform duration-300 hover:scale-[1.02]" />
+              <a href={`/family/2026/photos/${p.file}`} class="recap-photo block overflow-hidden rounded-sm bg-linen" data-caption={`${p.caption} ✦ ${p.date}`}>
+                <img src={`/family/2026/thumbs/${p.file}`} alt={p.caption} loading="lazy" width={p.w} height={p.h} class="w-full h-auto block transition-transform duration-300 hover:scale-[1.02]" />
               </a>
               <figcaption class="mt-2 text-sm font-serif leading-snug text-monsoon-ink/90">
                 {p.caption} <span class="text-marigold" aria-hidden="true">✦</span> <span class="text-river-slate/80 whitespace-nowrap">{p.date}</span>

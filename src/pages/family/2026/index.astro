@@ -1,6 +1,6 @@
 ---
-import Layout from '../../layouts/Recap2026Layout.astro';
-import photos from '../../data/recap2026-photos.json';
+import Layout from '../../../layouts/Recap2026Layout.astro';
+import photos from '../../../data/recap2026-photos.json';
 const pick = (id: number) => photos.find((p) => p.src_id === id)!;
 const hero = pick(325);
 const moments = [
@@ -101,8 +101,8 @@ const moments = [
 ---
 
 <Layout title="2026 with the Kotharis" current="home" wide>
-  <a href="/2026/pictures/" class="block overflow-hidden rounded-sm bg-linen">
-    <img src={`/2026/photos/${hero.file}`} alt={hero.caption} width={hero.w} height={hero.h} class="w-full h-auto block" />
+  <a href="/family/2026/pictures/" class="block overflow-hidden rounded-sm bg-linen">
+    <img src={`/family/2026/photos/${hero.file}`} alt={hero.caption} width={hero.w} height={hero.h} class="w-full h-auto block" />
   </a>
   <section class="text-center max-w-[600px] mx-auto mt-10 mb-20">
     <h1 class="font-display text-3xl sm:text-5xl leading-tight mb-5">The year we became four</h1>
@@ -121,7 +121,7 @@ const moments = [
         <div class:list={['grid gap-3 sm:gap-4 items-start', m.photos.length === 1 ? (m.photos[0].h > m.photos[0].w * 1.4 ? 'grid-cols-1 max-w-[440px] mx-auto' : 'grid-cols-1 max-w-[760px] mx-auto') : m.photos.length === 3 ? 'grid-cols-3' : 'grid-cols-2']}>
           {m.photos.map((p) => (
             <div class:list={['overflow-hidden rounded-sm bg-linen', m.photos.length > 1 && 'aspect-[4/5]']}>
-              <img src={`/2026/${m.photos.length === 1 ? 'photos' : 'thumbs'}/${p.file}`} alt={p.caption} loading="lazy" class:list={['w-full block', m.photos.length > 1 ? 'h-full object-cover' : 'h-auto']} style={p.src_id === 9001 ? 'object-position: center bottom' : undefined} />
+              <img src={`/family/2026/${m.photos.length === 1 ? 'photos' : 'thumbs'}/${p.file}`} alt={p.caption} loading="lazy" class:list={['w-full block', m.photos.length > 1 ? 'h-full object-cover' : 'h-auto']} style={p.src_id === 9001 ? 'object-position: center bottom' : undefined} />
             </div>
           ))}
         </div>
@@ -130,7 +130,7 @@ const moments = [
   </div>
 
   <div class="mt-20 flex flex-wrap items-center justify-center gap-3">
-    <a href="/2026/pictures/" class="recap-btn">See all the pictures</a>
+    <a href="/family/2026/pictures/" class="recap-btn">See all the pictures</a>
   </div>
 </Layout>
 
