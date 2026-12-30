@@ -1,0 +1,64 @@
+---
+interface Props {
+  title: string;
+  current: 'home' | 'letters' | 'pictures';
+  wide?: boolean;
+}
+const { title, current, wide = false } = Astro.props;
+import '../styles/global.css';
+const nav = [
+  { key: 'home', label: 'Home', href: '/2026/' },
+  { key: 'letters', label: 'Letters', href: '/2026/letters/' },
+  { key: 'pictures', label: 'Pictures', href: '/2026/pictures/' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="description" content="2026 with the Kotharis." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;1,400&family=Newsreader:ital,wght@0,400;1,400&family=Instrument+Sans:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="bg-paper text-monsoon-ink font-sans antialiased">
+    <div class:list={['mx-auto px-5 sm:px-6 py-10 min-h-screen flex flex-col', wide ? 'max-w-[1080px]' : 'max-w-[720px]']}>
+      <header class="text-center mb-12">
+        <a href="/2026/" class="block font-display text-2xl sm:text-3xl text-monsoon-ink no-underline">
+          2026 with the Kotharis
+        </a>
+        <nav class="mt-4 flex items-center justify-center gap-3 text-sm uppercase tracking-widest">
+          {nav.map((item, i) => (
+            <>
+              {i > 0 && <span class="text-marigold" aria-hidden="true">✦</span>}
+              <a
+                href={item.href}
+                aria-current={current === item.key ? 'page' : undefined}
+                class:list={[
+                  'no-underline transition-colors hover:text-monsoon-ink',
+                  current === item.key ? 'text-monsoon-ink border-b-2 border-marigold pb-0.5' : 'text-river-slate',
+                ]}
+              >{item.label}</a>
+            </>
+          ))}
+        </nav>
+      </header>
+
+      <main class="flex-1">
+        <slot />
+      </main>
+
+      <footer class="mt-24 pt-8 border-t border-sandstone text-sm font-serif text-river-slate/70 text-center">
+        <span class="text-marigold" aria-hidden="true">✦</span>
+        Yash, Shivantika, Sohum and Sama · New York, December 2026
+      </footer>
+    </div>
+  </body>
+</html>

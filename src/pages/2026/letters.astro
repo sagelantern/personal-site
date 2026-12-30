@@ -1,0 +1,23 @@
+---
+import Layout from '../../layouts/Recap2026Layout.astro';
+const mods = Object.values(import.meta.glob('../../data/recap2026-letters/*.md', { eager: true })) as any[];
+const order = ['Yash', 'Shivantika'];
+const letters = mods.sort((a, b) => order.indexOf(a.frontmatter.from) - order.indexOf(b.frontmatter.from));
+---
+
+<Layout title="Letters · 2026 with the Kotharis" current="letters">
+  <h1 class="font-display text-3xl text-center mb-3">Letters</h1>
+  <p class="text-center font-serif italic text-river-slate mb-12">A note from each of us.</p>
+  <div class="space-y-14">
+    {letters.map((l) => (
+      <article>
+        <h2 class="section-heading">From {l.frontmatter.from}</h2>
+        {l.frontmatter.ready ? (
+          <div class="prose text-lg"><l.Content /></div>
+        ) : (
+          <p class="font-serif italic text-river-slate/80">{l.frontmatter.from}'s letter is on its way.</p>
+        )}
+      </article>
+    ))}
+  </div>
+</Layout>

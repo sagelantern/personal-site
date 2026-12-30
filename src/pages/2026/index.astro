@@ -1,0 +1,60 @@
+---
+import Layout from '../../layouts/Recap2026Layout.astro';
+import photos from '../../data/recap2026-photos.json';
+const pick = (id: number) => photos.find((p) => p.src_id === id)!;
+const hero = pick(325);
+const moments = [
+  { title: 'Sohum turns two', line: 'February 17: a subway ride, a salute at FAO Schwarz, and cake at home.', ids: [69, 74] },
+  { title: 'First day of school', line: 'On March 2 Sohum walked into his first classroom. An emotional morning for us.', ids: [9001] },
+  { title: 'Just the two of us', line: 'One last trip before the baby: a week in Guatemala and Mexico in April.', ids: [145, 149] },
+  { title: 'Champions', line: 'Arsenal won the league in May, and the three of us went to Budapest for the Champions League final.', ids: [199, 183] },
+  { title: 'Race day', line: 'Sohum ran his first race in April and came back for a second in June.', ids: [135, 245] },
+  { title: 'Sixty', line: "Yash's mother turned 60, and the whole family gathered in the Netherlands in July.", ids: [265] },
+  { title: 'Sama', line: 'Sama Jain Kothari arrived on August 13 in Mumbai. Her name means equanimity.', ids: [290] },
+  { title: 'Big brother', line: 'Sohum took on the biggest job of his year.', ids: [342, 362] },
+  { title: 'Halloween', line: 'Our first with two: Mickey, Minnie and Lightning McQueen.', ids: [426, 409] },
+  { title: '$100,000', line: "Shivantika's business, Anatomy of Joy, passed $100,000 in sales, and we threw her a surprise party.", ids: [513, 510] },
+  { title: 'Home for the holidays', line: 'We came home to New York as four in October, in time for Diwali, Thanksgiving and a first Christmas with two.', ids: [381, 464, 577] },
+].map((m) => ({ ...m, photos: m.ids.map(pick) }));
+---
+
+<Layout title="2026 with the Kotharis" current="home" wide>
+  <a href="/2026/pictures/" class="block overflow-hidden rounded-sm bg-linen">
+    <img src={`/2026/photos/${hero.file}`} alt={hero.caption} width={hero.w} height={hero.h} class="w-full h-auto block" />
+  </a>
+  <section class="text-center max-w-[600px] mx-auto mt-10 mb-20">
+    <h1 class="font-display text-3xl sm:text-5xl leading-tight mb-5">The year we became four</h1>
+    <p class="font-serif text-lg text-monsoon-ink/90 leading-[1.75]">
+      Happy New Year from Yash, Shivantika, Sohum and Sama. Here is a little of our 2026.
+      We would love to hear about yours.
+    </p>
+  </section>
+
+  <div class="space-y-20">
+    {moments.map((m) => (
+      <section>
+        <div class="text-center max-w-[560px] mx-auto mb-6">
+          <h2 class="font-display text-2xl sm:text-3xl mb-2">{m.title}</h2>
+          <p class="font-serif text-lg text-monsoon-ink/85 leading-[1.65]">{m.line}</p>
+        </div>
+        <div class:list={['grid gap-3 sm:gap-4 items-start', m.photos.length === 1 ? (m.photos[0].h > m.photos[0].w * 1.4 ? 'grid-cols-1 max-w-[440px] mx-auto' : 'grid-cols-1 max-w-[760px] mx-auto') : m.photos.length === 2 ? 'grid-cols-2' : 'grid-cols-3']}>
+          {m.photos.map((p) => (
+            <div class:list={['overflow-hidden rounded-sm bg-linen', m.photos.length > 1 && 'aspect-[4/5]']}>
+              <img src={`/2026/${m.photos.length === 1 ? 'photos' : 'thumbs'}/${p.file}`} alt={p.caption} loading="lazy" class:list={['w-full block', m.photos.length > 1 ? 'h-full object-cover' : 'h-auto']} style={p.src_id === 9001 ? 'object-position: center bottom' : undefined} />
+            </div>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <div class="mt-20 flex flex-wrap items-center justify-center gap-3">
+    <a href="/2026/letters/" class="recap-btn">Read our letters</a>
+    <a href="/2026/pictures/" class="recap-btn">See all the pictures</a>
+  </div>
+</Layout>
+
+<style is:global>
+  .recap-btn { display:inline-block; padding:0.7rem 1.6rem; border:1px solid #C9B59D; border-radius:2px; font-size:0.8rem; letter-spacing:0.14em; text-transform:uppercase; color:#1F2A2A; text-decoration:none; transition:background-color .15s,border-color .15s; }
+  .recap-btn:hover { background:#E7D9C7; border-color:#E07B1A; }
+</style>
