@@ -968,5 +968,15 @@
     "w": 1058,
     "h": 1800,
     "src_id": 9007
+  },
+  {
+    "n": 116,
+    "file": "0116.jpg",
+    "caption": "By the lake in Zürich",
+    "date": "June",
+    "month": 6,
+    "w": 1350,
+    "h": 1800,
+    "src_id": 9009
   }
 ]
