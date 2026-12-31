@@ -6,6 +6,7 @@ const hero = pick(325);
 const moments = [
   {
     "title": "Sohum turns two",
+    "date": "February 17, 2026",
     "text": [
       "It feels unreal how quickly time is flying by. It's gone so much faster since we became parents. Sohum is already two and trying to speak in full sentences, which has been incredible, kind of scary, and amazing all at once. He really loves celebrating birthdays, mostly because it's his chance to eat chocolate cake, which he calls \"tattu.\""
     ],
@@ -16,6 +17,7 @@ const moments = [
   },
   {
     "title": "First day of school",
+    "date": "March 2, 2026",
     "text": [
       "March 2nd was Sohum's first day of school ever. It was an emotional day for us. Leaving him and seeing him walk away into the classroom felt like he was starting a new life of his own."
     ],
@@ -25,6 +27,7 @@ const moments = [
   },
   {
     "title": "A trip just for the two of us",
+    "date": "April 24 to May 1, 2026",
     "text": [
       "One of the things we've learned as parents is that it's really important to prioritize each other, not just the family. One of the ways we do that is by trying to take a trip every year, just the two of us. This year we went to Guatemala and Mexico and had a really great time. We're grateful to Yash's parents for watching over Sohum, and even asking us to extend our trip by a day so they could get more solo time with him."
     ],
@@ -35,6 +38,7 @@ const moments = [
   },
   {
     "title": "Arsenal finally won the league",
+    "date": "May 2026",
     "text": [
       "Yash has watched pretty much every Arsenal game for 22 years, even when it got in the way of a lot of other important things in life. This is the first year in that time that they won the Premier League, so it was a really big moment for him. They also reached the Champions League final, which is Europe's top prize, so we went to Budapest so Yash could watch it live. That afternoon, Shivantika took Sohum out for an adventure around Budapest and says it was her best day of the year (Sama's birth notwithstanding). Arsenal didn't win the final, but Yash has no regrets."
     ],
@@ -45,6 +49,7 @@ const moments = [
   },
   {
     "title": "Sohum's first races",
+    "date": "April 19 and June 28, 2026",
     "text": [
       "We're both runners and try to take Sohum in the running stroller for a run in the park every morning. He gets to see horses, squirrels, dogs, and birds, and one day he even found a four-leaf clover. So we got him started early on his own running career. He ran his first two races this year and unknowingly won the second one, which was quite an amusing sight."
     ],
@@ -55,6 +60,7 @@ const moments = [
   },
   {
     "title": "Both our moms turned 60",
+    "date": "June and July 2026",
     "text": [
       "Both of our moms turned 60 this year, so we celebrated with both sides of the family. Yash's family in Amsterdam, and Shivantika's family in Zürich, a place that's meaningful to them because they've been going since they were kids. It was special to be with our full families. It was also a whole new challenge to learn how to make dinner reservations for tables of 10 when the toddlers have their own time plans."
     ],
@@ -65,6 +71,7 @@ const moments = [
   },
   {
     "title": "\"Moving\" to Mumbai",
+    "date": "July to October 2026",
     "text": [
       "We \"moved\" to Mumbai for the delivery of our second baby and lived with Shivantika's family for three months, including the first two months postpartum. It was a big transition for Sohum, but he had such a great time building deeper bonds with his family, especially his two cousin brothers. Shivantika's family took such great care of us and it felt like we'd been living there for years. Sohum never had to feel lonely while his parents were busy with a new baby. Yash also took advantage of significantly cheaper private lessons to learn golf, which he really enjoyed but now doesn't have much time for."
     ],
@@ -75,6 +82,7 @@ const moments = [
   },
   {
     "title": "Sama is here!",
+    "date": "August 13, 2026",
     "text": [
       "Sama came into our family on August 13th at Breach Candy Hospital in Mumbai. Her name means equanimity and balance. Sohum became a big brother, and the two of them got each other matching pajamas. He's leaned into the role beautifully: lots of love for Sama, and still very much his own little person."
     ],
@@ -86,9 +94,9 @@ const moments = [
   },
   {
     "title": "Home for the holidays",
+    "date": "October to December 2026",
     "text": [
-      "In October we moved back into our home on the Upper West Side. Holidays and all our different traditions are a big part of our family, so we went all in: fall vibes, Halloween, Diwali, Christmas, and all the cozy moments in between (hot chocolate with mini marshmallows included), often in matching pajamas. Doing it as a family of four felt special, and also very hectic.",
-      "That was our 2026. It was a big year for us, and we're grateful to everyone who was part of it. We'd love to hear about yours. Happy New Year!"
+      "In October we moved back into our home on the Upper West Side. Holidays and all our different traditions are a big part of our family, so we went all in: fall vibes, Halloween, Diwali, Christmas, and all the cozy moments in between (hot chocolate with mini marshmallows included), often in matching pajamas. Doing it as a family of four felt special, and also very hectic."
     ],
     "ids": [
       381,
@@ -115,7 +123,8 @@ const moments = [
     {moments.map((m) => (
       <section>
         <div class="text-center max-w-[620px] mx-auto mb-8">
-          <h2 class="font-display text-2xl sm:text-3xl mb-2">{m.title}</h2>
+          <h2 class="font-display text-2xl sm:text-3xl mb-1">{m.title}</h2>
+          <p class="text-xs tracking-wide text-monsoon-ink/50">{m.date}</p>
           {m.text.map((t) => <p class="font-serif text-lg text-monsoon-ink/85 leading-[1.7] text-left mt-4">{t}</p>)}
         </div>
         <div class:list={['grid gap-3 sm:gap-4 items-start', m.photos.length === 1 ? (m.photos[0].h > m.photos[0].w * 1.4 ? 'grid-cols-1 max-w-[440px] mx-auto' : 'grid-cols-1 max-w-[760px] mx-auto') : m.photos.length === 3 ? 'grid-cols-3' : 'grid-cols-2']}>
@@ -129,7 +138,11 @@ const moments = [
     ))}
   </div>
 
-  <div class="mt-20 flex flex-wrap items-center justify-center gap-3">
+  <p class="font-serif text-lg text-monsoon-ink/85 leading-[1.7] text-center max-w-[620px] mx-auto mt-16">
+    That was our 2026. It was a big year for us, and we're grateful to everyone who was part of it. We'd love to hear about yours. Happy New Year!
+  </p>
+
+  <div class="mt-10 flex flex-wrap items-center justify-center gap-3">
     <a href="/family/2026/pictures/" class="recap-btn">See all the pictures</a>
   </div>
 </Layout>
