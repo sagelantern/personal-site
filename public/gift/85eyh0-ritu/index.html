@@ -13,8 +13,9 @@
 <style>
 :root{--ink:#1F2A2A;--night:#12201f;--paper:#F4EEE3;--linen:#E7D9C7;--marigold:#E07B1A;--teal:#2F6B68;--wrap:#1f5a4e;--wrap2:#27695c;--ribbon:#f0b26a}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%}
-body{background:radial-gradient(120% 90% at 50% 0%,#24403d 0%,var(--ink) 45%,var(--night) 100%);color:var(--paper);font-family:"Instrument Sans",system-ui,sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+html{height:100%;background:#12201f}
+body{margin:0;min-height:100%}
+body{background:radial-gradient(120% 90% at 50% 0%,#24403d 0%,var(--ink) 45%,var(--night) 100%) fixed;color:var(--paper);font-family:"Instrument Sans",system-ui,sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
 canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
 main{position:relative;z-index:2;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:max(28px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));text-align:center}
 .eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#c9b59d}
@@ -53,6 +54,7 @@ h1 em{color:#f0b26a;font-style:italic}
 @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .gift{font-family:Fraunces,Georgia,serif;font-size:clamp(24px,6.4vw,32px);line-height:1.2;margin:14px 0 0;text-wrap:balance}
 .blurb{font-size:16px;line-height:1.6;color:var(--linen);margin:0;text-wrap:pretty}
+.photo{margin:10px 0 0;display:flex;flex-direction:column;align-items:center;gap:8px}.photo img{width:min(220px,60vw);border-radius:12px;border:4px solid var(--paper);box-shadow:0 10px 24px rgba(0,0,0,.45);transform:rotate(-2deg)}.photo figcaption{font-size:14px;color:var(--linen)}
 .from{font-family:Fraunces,Georgia,serif;font-style:italic;color:#f0b26a;margin:6px 0 0}
 .again{margin-top:8px;background:none;border:1px solid rgba(244,238,227,.35);color:var(--paper);font:inherit;font-size:14px;padding:9px 18px;border-radius:999px;cursor:pointer}
 .again:hover{border-color:var(--paper)}
@@ -114,6 +116,7 @@ h1 em{color:#f0b26a;font-style:italic}
   <div class="after">
     <p class="gift">A horse-drawn carriage ride through Central Park</p>
     <p class="blurb">A gift card for a private carriage ride with NYC Horse Carriage Rides. It never expires, so pick a day you like. Pickup is at 7th Avenue and West 59th Street, on Central Park South. Merry Christmas!</p>
+
     <p class="from">From your Secret Santa. Guess who?</p>
     <button class="again" id="again">Wrap it back up</button>
   </div>
