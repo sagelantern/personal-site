@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Secret Santa: the results</title>
+<meta property="og:title" content="Secret Santa: who guessed best?">
+<meta property="og:description" content="Tap to reveal the podium.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;1,400&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1F2A2A;--night:#12201f;--paper:#F4EEE3;--linen:#E7D9C7;--gold:#f0b26a;--marigold:#E07B1A;--teal:#2F6B68}
+*{box-sizing:border-box}
+html{height:100%;background:#12201f}
+body{margin:0;min-height:100%;background:radial-gradient(120% 90% at 50% 0%,#24403d 0%,var(--ink) 45%,var(--night) 100%) fixed;color:var(--paper);font-family:"Instrument Sans",system-ui,sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+main{position:relative;z-index:2;max-width:520px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;padding:max(32px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(40px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#c9b59d}
+h1{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:clamp(30px,8vw,44px);line-height:1.12;margin:0;text-wrap:balance}
+h1 em{color:var(--gold)}
+.sub{margin:0;color:var(--linen);font-size:16px;line-height:1.55;text-wrap:pretty}
+.podium{display:grid;grid-template-columns:1fr 1.25fr 1fr;align-items:end;gap:8px;width:100%;height:300px;margin-top:10px}
+.col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.who{opacity:0;transform:translateY(14px) scale(.9);transition:opacity .5s .5s,transform .6s .5s cubic-bezier(.2,1.4,.3,1);margin-bottom:8px;min-height:74px;display:flex;flex-direction:column;justify-content:flex-end}
+.who b{display:block;font-family:Fraunces,Georgia,serif;font-weight:400;font-size:clamp(19px,5.4vw,24px);line-height:1.15}
+.who span{font-size:13px;color:var(--linen)}
+.bar{width:100%;border-radius:8px 8px 0 0;height:0;transition:height .9s cubic-bezier(.2,.9,.2,1);display:grid;place-items:start center;padding-top:10px;font-family:Fraunces,Georgia,serif;font-size:26px;color:var(--ink);overflow:hidden}
+.c1 .bar{background:linear-gradient(#f7c98d,#e0a052)}.c2 .bar{background:linear-gradient(#f7c98d,#e0a052)}.c3 .bar{background:linear-gradient(#d39a76,#a95f3d)}
+.on .who{opacity:1;transform:none}
+.c1.on .bar{height:170px}.c2.on .bar{height:170px}.c3.on .bar{height:96px}
+.cta{margin-top:6px;background:var(--gold);color:var(--ink);border:0;font:inherit;font-weight:500;font-size:17px;padding:14px 26px;border-radius:999px;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.cta:focus-visible{outline:2px solid var(--paper);outline-offset:4px}
+.line{min-height:3.2em;font-family:Fraunces,Georgia,serif;font-style:italic;color:var(--gold);font-size:18px;line-height:1.4;margin:0;text-wrap:balance}
+.spoon{display:none;flex-direction:column;align-items:center;gap:6px;width:100%;padding:18px;border:1px dashed rgba(244,238,227,.35);border-radius:14px}
+.spoon.on{display:flex;animation:fade .7s both}
+.spoon .big{font-size:44px;line-height:1}
+.spoon b{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:24px}
+.rest{display:none;width:100%;text-align:left;gap:22px;flex-direction:column;margin-top:8px}
+.rest.on{display:flex;animation:fade .8s .2s both}
+h2{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#c9b59d;font-weight:500;margin:0 0 8px;border-left:2px solid var(--marigold);padding-left:10px}
+ol,ul{list-style:none;margin:0;padding:0}
+li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid rgba(244,238,227,.12);font-size:16px}
+li span:last-child{color:var(--linen);text-align:right}
+li .n{font-variant-numeric:tabular-nums;color:var(--gold)}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.who,.bar{transition-duration:.01s!important;transition-delay:0s!important}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<main>
+  <div class="eyebrow">Secret Santa · the guessing game</div>
+  <h1>Who <em>guessed</em> best?</h1>
+  <p class="sub">Eight of us guessed who gave all eleven gifts. The answers are in.</p>
+  <div class="podium" aria-live="polite">
+    <div class="col c2" id="p2"><div class="who"><b>Vihaan</b><span>8 of 11</span></div><div class="bar">1</div></div>
+    <div class="col c1" id="p1"><div class="who"><b>Ashni</b><span>8 of 11</span></div><div class="bar">1</div></div>
+    <div class="col c3" id="p3"><div class="who"><b>Shivantika</b><span>6 of 11</span></div><div class="bar">3</div></div>
+  </div>
+  <p class="line" id="line">Drumroll, please…</p>
+  <button class="cta" id="cta">Reveal third place</button>
+  <div class="spoon" id="spoon"><div class="big" aria-hidden="true">🥄</div><b>Suru &amp; Ritu</b><span>4 of 11 each. The wooden spoon is shared.</span></div>
+  <div class="rest" id="rest">
+    <section><h2>Full scoreboard</h2><ol>
+      <li><span>Ashni</span><span class="n">8</span></li><li><span>Vihaan</span><span class="n">8</span></li><li><span>Shivantika</span><span class="n">6</span></li>
+      <li><span>Sid</span><span class="n">5</span></li><li><span>Aryan</span><span class="n">5</span></li><li><span>Yash</span><span class="n">5</span></li>
+      <li><span>Suru</span><span class="n">4</span></li><li><span>Ritu</span><span class="n">4</span></li></ol></section>
+    <section><h2>Who really gave what</h2><ul>
+      <li><span>Sama · fruit teethers</span><span>from Yash</span></li>
+      <li><span>Kaavya · smoothie blender</span><span>from Shivantika</span></li>
+      <li><span>Sohum · bicycle</span><span>from Vihaan</span></li>
+      <li><span>Vihaan · padel racket</span><span>from Kaavya</span></li>
+      <li><span>Aryan · golf accessories</span><span>from Suru</span></li>
+      <li><span>Yash · bathhouse</span><span>from Sid</span></li>
+      <li><span>Shivantika · spa kit</span><span>from Ritu</span></li>
+      <li><span>Ashni · Chanel book</span><span>from Sama</span></li>
+      <li><span>Sid · foosball</span><span>from Aryan</span></li>
+      <li><span>Ritu · carriage ride</span><span>from Sohum</span></li>
+      <li><span>Suru · back massager</span><span>from Ashni</span></li></ul></section>
+  </div>
+</main>
+<script>
+(function(){
+var step=0,cta=document.getElementById('cta'),line=document.getElementById('line');
+var $=function(i){return document.getElementById(i)};
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+cta.addEventListener('click',function(){
+  step++;
+  if(step===1){$('p3').classList.add('on');line.textContent='Third place: Shivantika, with 6 out of 11.';cta.textContent='Reveal the winner';burst(60);}
+  else if(step===2){$('p1').classList.add('on');$('p2').classList.add('on');line.textContent='It’s a tie! Ashni and Vihaan, 8 out of 11, with exactly the same guesses. Hmm.';cta.textContent='And in last place…';burst(220);}
+  else if(step===3){$('spoon').classList.add('on');line.textContent='Everyone got Aryan’s and Sid’s givers right. The rest was chaos.';cta.textContent='Show the full results';}
+  else{$('rest').classList.add('on');cta.style.display='none';$('rest').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});}
+  if(navigator.vibrate)navigator.vibrate(50);
+});
+var c=$('fx'),x=c.getContext('2d'),W,H,D=Math.min(2,devicePixelRatio||1),flakes=[],bits=[];
+function size(){W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0);}
+size();addEventListener('resize',size);
+for(var i=0;i<(reduce?0:60);i++)flakes.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.2,v:.3+Math.random()*.8,d:Math.random()*6.28});
+var cols=['#E07B1A','#F4EEE3','#f0b26a','#2F6B68','#A95F3D','#d94f4f'];
+function burst(n){if(reduce)return;for(var i=0;i<n;i++){bits.push({x:Math.random()*W,y:-20-Math.random()*H*.3,vx:(Math.random()-.5)*4,vy:2+Math.random()*5,w:5+Math.random()*7,h:3+Math.random()*5,c:cols[i%cols.length],r:Math.random()*6.28,vr:(Math.random()-.5)*.4,life:0});}}
+function tick(){x.clearRect(0,0,W,H);x.fillStyle='rgba(244,238,227,.7)';
+  for(var i=0;i<flakes.length;i++){var f=flakes[i];f.y+=f.v;f.d+=.01;f.x+=Math.sin(f.d)*.4;if(f.y>H+4){f.y=-4;f.x=Math.random()*W;}x.beginPath();x.arc(f.x,f.y,f.r,0,6.28);x.fill();}
+  for(var j=bits.length-1;j>=0;j--){var b=bits[j];b.vy+=.05;b.x+=b.vx;b.y+=b.vy;b.r+=b.vr;b.life++;if(b.y>H+20){bits.splice(j,1);continue;}
+    x.save();x.translate(b.x,b.y);x.rotate(b.r);x.fillStyle=b.c;x.fillRect(-b.w/2,-b.h/2,b.w,b.h);x.restore();}
+  requestAnimationFrame(tick);}
+tick();
+})();
+</script>
+</body>
+</html>
